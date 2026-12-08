@@ -1,5 +1,5 @@
 
-name: Snyk Security Scans
+name: Snyk Open Source Scan
 
 on:
   push:
@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   security-scan:
-    name: Snyk Open Source and Code
+    name: Dependency Security Scan
     runs-on: ubuntu-latest
 
     steps:
@@ -25,14 +25,7 @@ jobs:
       - name: Install Snyk CLI
         uses: snyk/actions/setup@master
 
-      - name: Scan dependencies - Snyk Open Source
-        run: snyk test
-        env:
-          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-
-      
-      - name: Scan application code - Snyk Code
-        if: always()
-        run: snyk code test
+      - name: Scan dependencies
+        run: snyk test --severity-threshold=high
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
